@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas | IFPB - T02</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <div>
+                <h1>Gerenciador de Tarefas</h1>
+                <p class="subtitulo">IFPB &bull; Laboratório de Engenharia de Software &bull; Trabalho Prático 02</p>
+            </div>
+            <div class="resumo-cards" aria-label="Resumo de tarefas">
+                <div class="resumo-item">
+                    <span class="resumo-valor" id="contador-total">0</span>
+                    <span class="resumo-rotulo">Total</span>
+                </div>
+                <div class="resumo-item destaque-prioridade">
+                    <span class="resumo-valor" id="contador-prioritarias">0</span>
+                    <span class="resumo-rotulo">Prioritárias</span>
+                </div>
+                <div class="resumo-item destaque-finalizada">
+                    <span class="resumo-valor" id="contador-finalizadas">0</span>
+                    <span class="resumo-rotulo">Finalizadas</span>
+                </div>
+                <div class="resumo-item destaque-cancelada">
+                    <span class="resumo-valor" id="contador-canceladas">0</span>
+                    <span class="resumo-rotulo">Canceladas</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container layout-principal">
+        <!-- RF-01: Cadastro de Nova Tarefa -->
+        <section class="painel painel-cadastro" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Nova Tarefa</h2>
+            <form id="form-cadastro" novalidate>
+                <div class="campo">
+                    <label for="input-titulo">Título *</label>
+                    <input type="text" id="input-titulo" name="titulo" maxlength="120" required
+                           placeholder="Ex.: Elaborar casos de teste de integração">
+                </div>
+
+                <div class="campo">
+                    <label for="input-descricao">Descrição</label>
+                    <textarea id="input-descricao" name="descricao" rows="3" maxlength="500"
+                              placeholder="Detalhes adicionais sobre a tarefa..."></textarea>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="input-categoria">Categoria</label>
+                        <input type="text" id="input-categoria" name="categoria" maxlength="60" list="sugestoes-categoria"
+                               placeholder="Ex.: Estudos, Trabalho...">
+                        <datalist id="sugestoes-categoria">
+                            <option value="Estudos"></option>
+                            <option value="Trabalho"></option>
+                            <option value="Projeto"></option>
+                            <option value="Pessoal"></option>
+                            <option value="Geral"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-prazo">Prazo</label>
+                        <input type="date" id="input-prazo" name="prazo">
+                    </div>
+                </div>
+
+                <div class="campo-checkbox">
+                    <input type="checkbox" id="input-prioritaria" name="prioritaria">
+                    <label for="input-prioritaria">Assinalar tarefa como prioridade</label>
+                </div>
+
+                <button type="submit" id="btn-cadastrar" class="btn btn-primario btn-bloco">
+                    Cadastrar Tarefa
+                </button>
+            </form>
+        </section>
+
+        <!-- Coluna Direita: Pesquisa (RF-07), Abas (RF-05, RF-06) e Listagem -->
+        <section class="coluna-listagem">
+            <div id="mensagem-feedback" class="feedback oculto" role="status" aria-live="polite"></div>
+
+            <!-- RF-07: Pesquisar por atributos das tarefas -->
+            <div class="painel painel-pesquisa">
+                <h2>Pesquisar Tarefas</h2>
+                <form id="form-pesquisa" class="grade-pesquisa">
+                    <div class="campo">
+                        <label for="busca-termo">Termo (título, descrição ou categoria)</label>
+                        <input type="text" id="busca-termo" placeholder="Buscar por palavra-chave...">
+                    </div>
+                    <div class="campo">
+                        <label for="busca-categoria">Categoria exata</label>
+                        <input type="text" id="busca-categoria" placeholder="Ex.: Estudos">
+                    </div>
+                    <div class="campo">
+                        <label for="busca-status">Status</label>
+                        <select id="busca-status">
+                            <option value="">Todos</option>
+                            <option value="PENDENTE">Pendente</option>
+                            <option value="FINALIZADA">Finalizada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="busca-prioritaria">Prioridade</label>
+                        <select id="busca-prioritaria">
+                            <option value="">Todas</option>
+                            <option value="true">Somente Prioritárias</option>
+                            <option value="false">Somente Normais</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="busca-prazo">Prazo até</label>
+                        <input type="date" id="busca-prazo">
+                    </div>
+                    <div class="acoes-pesquisa">
+                        <button type="submit" id="btn-pesquisar" class="btn btn-secundario">Pesquisar</button>
+                        <button type="button" id="btn-limpar-pesquisa" class="btn btn-neutro">Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RF-05 e RF-06: Abas de listagem -->
+            <div class="barra-abas" role="tablist">
+                <button type="button" id="aba-todas" class="aba ativa" role="tab" aria-selected="true">
+                    Todas as Tarefas
+                </button>
+                <button type="button" id="aba-finalizadas" class="aba" role="tab" aria-selected="false">
+                    Tarefas Finalizadas
+                </button>
+                <span id="indicador-listagem" class="indicador-listagem">Exibindo todas as tarefas</span>
+            </div>
+
+            <div id="estado-vazio" class="estado-vazio oculto">
+                Nenhuma tarefa encontrada para a visualização atual.
+            </div>
+
+            <div id="lista-tarefas" class="lista-tarefas" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>

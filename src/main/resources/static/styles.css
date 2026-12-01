@@ -1,0 +1,420 @@
+:root {
+    --cor-primaria: #1d4ed8;
+    --cor-primaria-hover: #1e40af;
+    --cor-sucesso: #15803d;
+    --cor-perigo: #b91c1c;
+    --cor-prioridade: #b45309;
+    --cor-fundo: #f8fafc;
+    --cor-painel: #ffffff;
+    --cor-texto: #0f172a;
+    --cor-texto-suave: #475569;
+    --cor-borda: #e2e8f0;
+    --sombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.topo {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 1.5rem 0;
+    margin-bottom: 1.75rem;
+}
+
+.topo-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.topo h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.subtitulo {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.resumo-cards {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.resumo-item {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    min-width: 92px;
+    text-align: center;
+}
+
+.resumo-valor {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.resumo-rotulo {
+    font-size: 0.75rem;
+    color: #e2e8f0;
+}
+
+.layout-principal {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .layout-principal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.painel {
+    background: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: var(--sombra);
+}
+
+.painel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--cor-texto);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.45rem;
+    font-size: 0.92rem;
+    font-family: inherit;
+    background: #ffffff;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+    outline: 2px solid var(--cor-primaria);
+    border-color: transparent;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.campo-checkbox input {
+    width: 1rem;
+    height: 1rem;
+}
+
+.btn {
+    border: none;
+    border-radius: 0.45rem;
+    padding: 0.58rem 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-bloco {
+    width: 100%;
+}
+
+.btn-primario {
+    background: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.btn-primario:hover:not(:disabled) {
+    background: var(--cor-primaria-hover);
+}
+
+.btn-secundario {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.btn-neutro {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.painel-pesquisa {
+    margin-bottom: 1rem;
+}
+
+.grade-pesquisa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.grade-pesquisa .campo {
+    margin-bottom: 0;
+}
+
+.acoes-pesquisa {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.barra-abas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.aba {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.aba.ativa {
+    background: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.indicador-listagem {
+    margin-left: auto;
+    font-size: 0.83rem;
+    color: var(--cor-texto-suave);
+}
+
+.feedback {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.feedback.sucesso {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.feedback.erro {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.estado-vazio {
+    background: var(--cor-painel);
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.tarefa-card {
+    background: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid #94a3b8;
+    border-radius: 0.65rem;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.tarefa-card.prioritaria {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.tarefa-card.status-FINALIZADA {
+    border-left-color: var(--cor-sucesso);
+    background: #f0fdf4;
+}
+
+.tarefa-card.status-CANCELADA {
+    border-left-color: var(--cor-perigo);
+    opacity: 0.82;
+}
+
+.tarefa-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.tarefa-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+}
+
+.tarefa-titulo {
+    font-size: 1.03rem;
+    font-weight: 700;
+}
+
+.status-CANCELADA .tarefa-titulo {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-prioridade {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.badge-categoria {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-status-PENDENTE {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.badge-status-FINALIZADA {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-status-CANCELADA {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tarefa-descricao {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 0.45rem;
+}
+
+.tarefa-meta {
+    font-size: 0.8rem;
+    color: #64748b;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tarefa-acoes {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.btn-acao-prioridade {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-acao-finalizar {
+    background: #15803d;
+    color: #ffffff;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-acao-cancelar {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+}
