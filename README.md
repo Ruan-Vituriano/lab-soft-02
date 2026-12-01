@@ -1,7 +1,9 @@
 # Gerenciador de Tarefas — Trabalho Prático 02 (Testes de Software)
 
 Aplicação web desenvolvida para a disciplina de **Laboratório de Engenharia de Software** (ADS — IFPB, Prof. Ricardo de Sousa Job), contemplando implementação completa dos requisitos funcionais **RF-01 a RF-07** e bateria automatizada de testes de **Unidade**, **Integração** e **Sistema (E2E)**.
-
+---
+## Aluno: Ruan Vituriano Claudino
+---
 ## Requisitos Funcionais Implementados
 
 - **RF-01:** Cadastro de nova tarefa (título, descrição, categoria, prazo e prioridade inicial)
